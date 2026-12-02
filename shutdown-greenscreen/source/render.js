@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const { scenes, html, W, H } = require(process.env.SCENES || './scenes');
 
 const [outDir, mode = 'stills', filter = '', scaleArg = '1'] = process.argv.slice(2);
-const FPS = 30, DUR = 7;
+const FPS = 30, DUR = +(process.env.DUR || 7);
 
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
