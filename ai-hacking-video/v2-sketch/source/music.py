@@ -120,12 +120,14 @@ music = np.stack([lp(music[0], 12000), lp(music[1], 12000)])
 # ---------------- SFX: pencil, marker, paper ----------------
 fx = np.zeros((2, N))
 def scribble(dur, lo, hi, rate):
+    """graphite on paper: fine crackle of tiny grains + a thin high hiss, gently pulsing with each pencil stroke"""
     n = int(max(.08, min(dur, 1.4)) * SR); t = np.arange(n) / SR
-    x = bp(rng.standard_normal(n), lo, hi)
-    strokes = .55 + .45 * np.abs(np.sin(2 * np.pi * rate * t + rng.uniform(0, 6)))  # back-and-forth pen motion
-    grain = 1 + .5 * lp(rng.standard_normal(n), 60)
-    env = np.minimum(1, t / .02) * np.minimum(1, (n / SR - t) / .05)
-    return x * strokes * grain * env
+    grains = rng.standard_normal(n) * (rng.random(n) > .93)          # sparse grain clicks = paper tooth
+    grains = bp(grains, 3500, 11000, 3)
+    hiss = bp(rng.standard_normal(n), 6000, 12000, 3) * .25
+    strokes = .35 + .65 * np.abs(np.sin(2 * np.pi * rate * t + rng.uniform(0, 6))) ** 2
+    env = np.minimum(1, t / .015) * np.minimum(1, (n / SR - t) / .04)
+    return (grains + hiss) * strokes * env
 def flip():
     n = int(.55 * SR); t = np.arange(n) / SR
     w = bp(rng.standard_normal(n), 500, 6000) * np.sin(np.pi * t / .55) ** 1.5
@@ -143,8 +145,8 @@ def swish(dur=.3):
 def norm(s): return s / (np.max(np.abs(s)) + 1e-9)
 for key, e in EV.items():
     d = e['t1'] - e['t0']; pan = rng.uniform(-.3, .3)
-    if e['kind'] == 'draw': put(fx, e['t0'], norm(scribble(d, 2500, 7500, 7)), .10, pan)
-    elif e['kind'] == 'write': put(fx, e['t0'], norm(scribble(d, 1200, 5000, 11)), .09, pan)
+    if e['kind'] == 'draw': put(fx, e['t0'], norm(scribble(d, 0, 0, 5)), .035, pan)
+    elif e['kind'] == 'write': put(fx, e['t0'], norm(scribble(d, 0, 0, 9)), .03, pan)
     elif e['kind'] == 'marker': put(fx, e['t0'], norm(swish(.3)), .12)
     elif e['kind'] == 'flip': put(fx, e['t0'], norm(flip()), .30)
     elif e['kind'] == 'grow': put(fx, e['t0'], norm(riser(d)), .25)
