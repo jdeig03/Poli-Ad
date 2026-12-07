@@ -221,12 +221,8 @@ function scene0() { // THE CLAIM
   building(860, 920, D('s0fbi', S('fbi', 0), .55));
   write('FBI', 860, 965, D('s0fbiT', S('fbi', 0) + .45, .3, 'write'), { size: 46 });
   arrow(370, 545, 800, 690, D('s0arr2', S('fbi', 0) + .25, .55), { color: C.red, w: 8 }, -.2);
-  // "systems" -> little hit marks on both roofs
-  const ps = D('s0hit', S('systems', 0), .35);
-  [[590, 690], [860, 690]].forEach(([x, y], k) => { for (let j = 0; j < 3; j++) { const a = -2.1 + j * .6; stroke([[x + Math.cos(a) * 18, y - 18 + Math.sin(a) * 18], [x + Math.cos(a) * 44, y - 18 + Math.sin(a) * 44]], ps * 3 - j - k * .5, { color: C.red, w: 5, passes: 1 }); } });
   // "using AI" -> AI chip rides the attack line
   chip(500, 560, 48, D('s0ai', S('ai', 0) - .15, .7), C.blue);
-  stroke(ellipseP(500, 560, 92, 92, { seed: 5 }), D('s0aiC', S('ai', 0) + .5, .45), { color: C.blue, w: 5 });
 }
 function scene1() { // NOT NEW
   const sp = S('spying', 1);
@@ -238,15 +234,10 @@ function scene1() { // NOT NEW
   const c1 = S("china's", 1);
   arrow(300, 545, 785, 555, D('s1a1', c1, .55), { color: C.red, w: 8 }, -.28);
   eye(540, 425, 62, D('s1e1', c1 + .4, .5), C.red);
-  // tally marks: 15+ years
-  const ty = S('for', 1) - .1, tp = D('s1tally', ty, 1.0);
-  for (let g = 0; g < 3; g++) { for (let k = 0; k < 4; k++) { const x = 440 + g * 82 + k * 15; stroke([[x, 610], [x + 2, 672]], tp * 15 - (g * 5 + k), { w: 5, passes: 1, seed: g * 9 + k }); } stroke([[430 + g * 82, 662], [498 + g * 82, 618]], tp * 15 - (g * 5 + 4), { w: 5, color: C.red, passes: 1 }); }
-  write('15+ YEARS', 540, 718, D('s1tallyT', ty + .9, .4, 'write'), { size: 34, font: HAND, color: C.pencil });
   // ...and the US spies on China too
   const v = S("we've", 1);
   arrow(785, 740, 300, 735, D('s1a2', v, .6), { color: C.blue, w: 8 }, -.28);
   eye(540, 860, 62, D('s1e2', v + .45, .5), C.blue);
-  write('TOO!', 680, 905, D('s1too', S('too', 1), .3, 'write'), { size: 44, color: C.blue });
 }
 function scene2() { // THE TOOL
   const t0 = S('tool', 2);
@@ -255,15 +246,12 @@ function scene2() { // THE TOOL
   if (bp > 0) fillPoly(box.slice(0, 4), '#FFFFFF', clamp(bp * 3) * .6);
   stroke(box, bp, { w: 7 });
   write('ARTEX', 540, 432, D('s2boxT', t0 + .3, .45, 'write'), { size: 82 });
-  write('an AI program', 540, 548, D('s2ai', S('ai', 2), .5, 'write'), { size: 36, font: HAND, color: C.blue });
   // hackers used it
   const hu = S('hackers', 2);
-  arrow(670, 580, 800, 650, D('s2ar', hu - .1, .35), { color: C.red, w: 7, head: 26 }, .15);
   hacker(800, 790, D('s2hack', hu + .15, .9), C.ink);
   write('USED TO HACK', 800, 975, D('s2hackT', S('used', 2) + .4, .5, 'write'), { size: 42, color: C.red });
   // built to protect computers
   const ini = S('initially', 2);
-  arrow(410, 580, 280, 650, D('s2al', ini - .1, .35), { color: C.green, w: 7, head: 26 }, -.15);
   computer(280, 800, D('s2comp', S('built', 2) - .3, .8));
   shield(280, 785, 62, D('s2sh', S('protect', 2), .55), C.green, D('s2chk', S('computers', 2), .3));
   write('BUILT TO PROTECT', 280, 975, D('s2protT', S('computers', 2) + .1, .55, 'write'), { size: 42, color: C.green });
@@ -286,9 +274,6 @@ function scene3() { // WHY IT'S SCARY
   const na = Math.PI + f * Math.PI; const np = D('s3needle', t0 + .5, .3);
   stroke([[cx, cy], [cx + Math.cos(na) * (r - 50) * np, cy + Math.sin(na) * (r - 50) * np]], 1, { color: C.red, w: 9, passes: 1 });
   if (np > 0) { ctx.beginPath(); ctx.arc(cx, cy, 15, 0, 7); ctx.fillStyle = C.ink; ctx.fill(); }
-  // speed lines after slam
-  const sl = D('s3lines', cr + .25, .35);
-  [[0, -60], [30, -10], [10, 45]].forEach(([dx, dy], k) => stroke([[cx + 290 + dx, cy - 170 + dy], [cx + 360 + dx, cy - 185 + dy]], sl * 3 - k, { color: C.red, w: 5, passes: 1 }));
   // skill needed bar
   const hd = S('hardly', 3), sk = S('skill', 3);
   write('SKILL NEEDED', 210, 848, D('s3skT', hd - .25, .45, 'write'), { size: 36, font: HAND, align: 'left' });
@@ -296,9 +281,6 @@ function scene3() { // WHY IT'S SCARY
   const fill = 1 - eio(P(T, sk - .1, sk + .6)) * .9; const pb = D('s3bar', hd - .15, .45);
   if (pb > 0) { const fp = rectP(bx + 6, by + 6, (bw - 12) * fill * clamp(pb * 1.5 - .3), bh - 12).slice(0, 4); hatch(fp, 1, { color: C.green, gap: 12, alpha: .85, w: 4, seed: 9 }); }
   stroke(rectP(bx, by, bw, bh), pb, { w: 6 });
-  const lp = D('s3low', sk + .55, .45);
-  stroke(ellipseP(bx + 66, by + 35, 70, 52, { seed: 4 }), lp, { color: C.red, w: 6 });
-  write('LOW!', bx + 66 + 150, by + 38, D('s3lowT', sk + .75, .3, 'write'), { size: 46, color: C.red });
 }
 function scene4() { // WHAT THEY GOT
   const g = S('good', 4), b = S('bad', 4);
@@ -317,7 +299,6 @@ function scene4() { // WHAT THEY GOT
   if (pf2 > 0) fillPoly(fr, '#F3E2B8', clamp(pf2 * 2));
   stroke(fr, pf2, { closed: true, w: 6 });
   write('?', 790, 630, D('s4q', S('know', 4), .4, 'write'), { size: 150, color: C.red });
-  write('TOOK: ???', 790, 790, D('s4took', S('took', 4), .45, 'write'), { size: 40, font: HAND, color: C.red });
 }
 function scene5() { // CHINA'S ANSWER
   const t0 = S('china', 5);
@@ -346,7 +327,6 @@ function scene6() { // THE BIG PICTURE
   if (gr > 0) { hatch(b2, 1, { color: C.red, gap: 13, alpha: .75, w: 4, seed: 5 }); stroke(b2, 1, { w: 6 }); EV.s6b2 = EV.s6b2 || { t0: mp, t1: mp + .7, kind: 'grow' }; }
   write('WITH AI', 685, 975, D('s6b2T', mp + .2, .4, 'write'), { size: 34, font: HAND, color: C.red });
   arrow(685, base - 500, 685, 395, D('s6up', S('ever', 6) - .1, .4), { color: C.red, w: 8 });
-  write('!!', 800, 440, D('s6ex', S('before', 6), .3, 'write'), { size: 72, color: C.red });
 }
 function scene7() { // YOUR CALL
   const so = S('so', 7), sh = S('should', 7), or = S('or', 7);
@@ -361,17 +341,14 @@ function scene7() { // YOUR CALL
   write('BAN THEM?', 290, 460, D('s7aT', sh + .25, .45, 'write'), { size: 50, color: C.red });
   chip(290, 650, 64, D('s7chip', S('hacking', 7) - .1, .6), C.ink);
   noSign(290, 650, 125, D('s7no', S('banned', 7), .45));
-  globe(205, 850, 42, D('s7globe', S('world', 7) - .25, .5), C.ink);
-  write('WORLDWIDE', 262, 852, D('s7ww', S('world', 7), .4, 'write'), { size: 30, font: HAND, align: 'left' });
   // option B — defend
   const pbx = D('s7boxB', or, .5);
   stroke(rectP(610, 400, 360, 520), pbx, { w: 6, color: C.blue });
   write('DEFEND?', 790, 460, D('s7bT', or + .25, .45, 'write'), { size: 50, color: C.blue });
-  bricks(670, 700, 240, 170, D('s7wall', S('build', 7) - .1, .7), C.blue);
-  shield(790, 620, 78, D('s7sh', S('better', 7), .5), C.blue, D('s7shc', S('defenses', 7) + .2, .3));
+  shield(790, 680, 120, D('s7sh', S('better', 7), .5), C.blue, D('s7shc', S('defenses', 7) + .2, .3));
 }
 const SCENES = [scene0, scene1, scene2, scene3, scene4, scene5, scene6, scene7];
-function renderPage(i) { paper(); header(i); SCENES[i](); }
+function renderPage(i) { paper(); ctx.save(); ctx.translate(540, 650); ctx.scale(1.08, 1.08); ctx.translate(-540, -660); SCENES[i](); ctx.restore(); }
 
 // ---------------- captions ----------------
 const KEY = { china: C.red, "china's": C.red, hacked: C.red, hack: C.red, hackers: C.red, cia: C.red, fbi: C.red, took: C.red, "didn't": C.red, banned: C.red, powerful: C.red, crazy: C.red, speeds: C.red, skill: C.red, ai: C.blue, tool: C.blue, defenses: C.blue, build: C.blue, better: C.blue, protect: C.green, good: C.green, classified: C.green, bad: C.red, years: C.orange, spying: C.orange, new: C.orange, trump: C.orange, "nobody's": C.red, world: C.red, think: C.orange };
@@ -387,14 +364,13 @@ function captions(t) {
   if (!c) return;
   const y = 1078, k = eb(P(t, c[0].s - .05, c[0].s + .18));
   ctx.save(); ctx.translate(540, y); const z = lerp(.86, 1, k); ctx.scale(z, z); ctx.globalAlpha = clamp(k * 1.5);
-  ctx.font = `400 70px ${MARK}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  ctx.font = `400 62px ${MARK}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   const words = c.map(w => w.w.toUpperCase()), sp = 22, ws = words.map(w => ctx.measureText(w).width);
   const total = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1); const sc = total > 880 ? 880 / total : 1; ctx.scale(sc, sc);
   let x = -total / 2;
   c.forEach((w, i) => {
     const active = t >= w.s - .03 && t < (c[i + 1] ? c[i + 1].s : w.e + .5);
     const kc = KEY[w.n];
-    if (active) highlighter(x - 10, -34, ws[i] + 20, 70, P(t, w.s - .03, w.s + .12), C.yellow, .85);
     ctx.fillStyle = kc && t >= w.s ? kc : C.ink; ctx.fillText(words[i], x, 4);
     x += ws[i] + sp;
   });
@@ -405,38 +381,22 @@ function captions(t) {
 const ACC = { '#FF3355': C.red, '#FFC23D': C.orange, '#36D7FF': C.blue, '#2EF2A0': C.green, '#FF6B3D': C.red, '#4C7DFF': C.blue };
 function parseQuote(q) { const out = []; let hl = false; q.split(/(\[\[|\]\])/).forEach(part => { if (part === '[[') hl = true; else if (part === ']]') hl = false; else part.split(/\s+/).filter(Boolean).forEach(t => out.push({ t, hl })); }); return out; }
 function wrap(words, maxW, font) { ctx.font = font; const lines = []; let line = [], lw = 0; const space = ctx.measureText(' ').width; words.forEach(w => { const ww = ctx.measureText(w.t).width; if (line.length && lw + space + ww > maxW) { lines.push(line); line = []; lw = 0; } line.push({ ...w, w: ww }); lw += (line.length > 1 ? space : 0) + ww; }); if (line.length) lines.push(line); return { lines, space }; }
-function clipping(t, c, idx) {
+function clipping(t, c, idx) {  // compact source tag: outlet + attribution, no quote to read
   if (t < c.s - .01 || t > c.e + .4) return;
-  const kin = eo(P(t, c.s, c.s + .4)), kout = eio(P(t, c.e, c.e + .35)); const a = kin * (1 - kout); if (a <= 0) return;
-  const acc = ACC[c.color] || C.ink, x = 84, w = 820, pad = 34, y0 = 1168;
-  let fs = 38, qf, lh, L;
-  for (;;) { qf = `400 ${fs}px ${SERIF}`; lh = Math.round(fs * 1.12); L = wrap(parseQuote(c.q), w - pad * 2, qf); if (L.lines.length <= 4 || fs <= 30) break; fs -= 2; }
-  const headH = 58, viaH = c.via ? 30 : 0, h = headH + viaH + 14 + L.lines.length * lh + pad - 6;
-  const rot = (hash(idx * 3.7) - .5) * .035;
-  ctx.save(); ctx.globalAlpha = a; ctx.translate(x + w / 2, y0 + h / 2 + (1 - kin) * -26 + kout * 30); ctx.rotate(rot + (1 - kin) * .03); ctx.scale(lerp(1.05, 1, kin), lerp(1.05, 1, kin)); ctx.translate(-w / 2, -h / 2);
-  // paper with torn bottom edge
-  const edge = [[0, 0], [w, 0]]; for (let i = 0; i <= 40; i++) edge.push([w - i * w / 40, h + (hash(i + idx * 50) - .5) * 9]);
-  ctx.shadowColor = 'rgba(70,50,20,.22)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
-  ctx.beginPath(); edge.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); ctx.fillStyle = C.card; ctx.fill(); ctx.shadowColor = 'transparent';
-  // tape
-  ctx.save(); ctx.translate(w / 2, -4); ctx.rotate(-.04 + rot); ctx.fillStyle = 'rgba(236,222,170,.78)'; ctx.fillRect(-80, -18, 160, 36); ctx.restore();
-  // header
+  const a = eo(P(t, c.s, c.s + .35)) * (1 - eio(P(t, c.e, c.e + .3))); if (a <= 0) return;
+  const acc = ACC[c.color] || C.ink, tag = c.tag || 'SOURCE', sub = [c.via, c.date].filter(Boolean).join('  ·  ');
+  ctx.save(); ctx.font = `700 20px ${HAND}`; const tw = ctx.measureText(tag).width + 20;
+  ctx.font = `400 38px ${SERIF}`; const ow = ctx.measureText(c.outlet).width;
+  ctx.font = `400 23px ${HAND}`; const sw = sub ? ctx.measureText(sub).width : 0;
+  const pad = 22, w = Math.min(860, Math.max(tw + 14 + ow, sw) + pad * 2), h = sub ? 96 : 64;
+  ctx.globalAlpha = a; ctx.translate(84, 1185 + (1 - a) * 12); ctx.rotate((hash(idx * 3.7) - .5) * .02);
+  ctx.shadowColor = 'rgba(70,50,20,.16)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5; ctx.fillStyle = C.card; ctx.fillRect(0, 0, w, h); ctx.shadowColor = 'transparent';
+  ctx.fillStyle = 'rgba(236,222,170,.75)'; ctx.save(); ctx.translate(-10, 8); ctx.rotate(-.6); ctx.fillRect(-26, -12, 64, 24); ctx.restore();
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-  let hx = pad;
-  if (c.tag) { ctx.font = `700 22px ${HAND}`; const tw = ctx.measureText(c.tag).width + 22; ctx.fillStyle = rgba(acc, .14); ctx.beginPath(); ctx.roundRect(hx, 22, tw, 34, 8); ctx.fill(); ctx.fillStyle = acc; ctx.fillText(c.tag, hx + 11, 40); hx += tw + 14; }
-  ctx.font = `400 42px ${SERIF}`; ctx.fillStyle = C.ink; ctx.fillText(c.outlet, hx, 40);
-  if (c.date) { ctx.font = `400 24px ${HAND}`; ctx.fillStyle = C.pencil; ctx.textAlign = 'right'; ctx.fillText(c.date, w - pad, 40); ctx.textAlign = 'left'; }
-  if (c.via) { ctx.font = `400 23px ${HAND}`; ctx.fillStyle = C.pencil; ctx.fillText(c.via, pad, headH + 12); }
-  ctx.fillStyle = rgba(C.ink, .18); ctx.fillRect(pad, headH + viaH + 4, w - pad * 2, 2);
-  // quote
-  const qy = headH + viaH + 16; let n = 0;
-  L.lines.forEach((line, li) => {
-    let lx = pad; const ly = qy + li * lh;
-    line.forEach(wd => {
-      if (wd.hl) { const hk = P(t, c.s + .55 + n * .015, c.s + .85 + n * .015); highlighter(lx - 3, ly + lh * .1, wd.w + L.space + 3, lh * .8, hk, C.yellow, .7); }
-      ctx.font = qf; ctx.fillStyle = C.ink; ctx.textBaseline = 'top'; ctx.fillText(wd.t, lx, ly + 2); lx += wd.w + L.space; n++;
-    });
-  });
+  ctx.fillStyle = rgba(acc, .13); ctx.beginPath(); ctx.roundRect(pad, 16, tw, 30, 7); ctx.fill();
+  ctx.font = `700 20px ${HAND}`; ctx.fillStyle = acc; ctx.fillText(tag, pad + 10, 32);
+  ctx.font = `400 38px ${SERIF}`; ctx.fillStyle = C.ink; ctx.fillText(c.outlet, pad + tw + 14, 31);
+  if (sub) { ctx.font = `400 23px ${HAND}`; ctx.fillStyle = C.pencil; ctx.fillText(sub, pad, 72); }
   ctx.restore();
 }
 
