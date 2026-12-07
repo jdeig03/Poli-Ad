@@ -1,0 +1,9 @@
+Voice enhancement (v2):
+1. DeepFilterNet3 neural speech enhancement (dfn_run.py raw48.wav out.wav <DeepFilterNet3 dir>)
+2. ffmpeg: highpass=f=80:poles=2,
+   acompressor=threshold=-26dB:ratio=2.5:attack=15:release=200:makeup=2dB:knee=6,
+   firequalizer=gain_entry='entry(0,-6);entry(120,-1);entry(180,-2.5);entry(330,-4.5);entry(700,-1);entry(1400,2.5);entry(2800,3.5);entry(4500,0.5);entry(6500,4);entry(8500,9);entry(11000,10);entry(14000,6);entry(16500,0)':delay=0.05,
+   deesser=i=0.35:m=0.5:f=0.5,
+   agate=mode=downward:threshold=0.014:ratio=2.5:range=0.1:attack=8:release=300:knee=3,
+   alimiter=limit=0.7
+3. loudnorm two-pass to -14 LUFS, -1.5 dBTP
