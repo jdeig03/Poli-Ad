@@ -1,0 +1,1 @@
+entry(0,-6);entry(120,-1);entry(180,-2.5);entry(330,-4.5);entry(700,-1);entry(1400,2.5);entry(2800,7);entry(4500,3);entry(6500,0);entry(8500,3);entry(11000,3);entry(14000,0);entry(16500,-3)

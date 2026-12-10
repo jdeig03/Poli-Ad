@@ -1,0 +1,11 @@
+Stock-ban video: audio pipeline
+0. splice.py: removed the first take wherever a line was repeated (kept the second take), cutting inside pauses
+   with natural gap lengths and 25 ms equal-power crossfades. Cut list and timing map in splicemap.json.
+1. DeepFilterNet3 speech enhancement (dfn_run.py)
+2. ffmpeg: highpass 80 Hz, acompressor (-26 dB, 2.5:1), firequalizer with fir.txt (tuned for this recording),
+   deesser, downward agate, alimiter
+3. two-pass loudnorm to -14 LUFS
+Music: music3.py events.json out sect.json (original synth score, section map in sect.json)
+SFX:   sfx3.py events.json fx.wav
+Mix:   music EQ (-4 dB @450 Hz, -2 dB @2.5 kHz), -6 dB, sidechain-ducked under voice; FX -3 dB; two-pass loudnorm -14 LUFS
+Video: node render.js video out.mp4 4 mix.wav  (engine.js = src.js with _prims.js/_paper.js inlined)
