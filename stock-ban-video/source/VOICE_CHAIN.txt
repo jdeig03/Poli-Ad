@@ -1,12 +1,12 @@
 Stock-ban video: audio pipeline
 0. splice.py: removed the first take wherever a line was repeated (kept the second take), cutting inside pauses
    with natural gap lengths and 25 ms equal-power crossfades. Cut list and timing map in splicemap.json.
-1. AI speech restoration: Resemble Enhance (ResembleAI/resemble-enhance, enhancer_stage2 weights from Hugging Face)
-   re_run.py spliced48.wav out.wav enhance 0 0 0.9   (nfe=64 midpoint, lambd=0.9 denoise strength, tau=0.5)
-   Removes room reverb and noise and restores the high frequencies lost by the phone mic.
-2. Broadcast-mic finishing chain (vE2.chain.txt), EQ auto-fitted by voicefit.py to a warm large-diaphragm tonal target:
-   HPF 70 Hz, linear-phase EQ, fast peak compressor (3:1) + slow leveling compressor (2:1), de-esser,
-   gentle downward expander, makeup gain + limiter
+1. Room-echo removal without resynthesis: WPE dereverberation (wpe_run.py in.wav out.wav 24; nara_wpe, 24 taps,
+   delay 2, 5 iterations), then DeepFilterNet3 noise reduction (dfn_run2.py, post-filter off, 26 dB limit).
+   (Resemble Enhance was tried and rejected: its regenerated voice sounded robotic.)
+2. Natural finishing chain (vN.chain.txt), EQ auto-fitted by voicefit2.py to a warm broadcast tonal target:
+   HPF 70 Hz, linear-phase EQ, smooth compressor (2.5:1, 12 ms / 180 ms) + slow leveler, light de-esser,
+   no gate/expander (avoids choppiness), makeup gain + limiter
 3. two-pass loudnorm to -14 LUFS
 Music: music5.py events.json sect.json out.wav (original documentary score; section map in sect.json)
 SFX:   sfx3.py events.json fx.wav
